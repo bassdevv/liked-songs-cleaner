@@ -1,6 +1,6 @@
-# Liked Songs Cleaner
-
 <p align="center"><img src="assets/icon.png" width="128" alt="Ícono de Liked Songs Cleaner"></p>
+
+<h1 align="center">Liked Songs Cleaner</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/versión-1.0.0-3fb950" alt="Versión 1.0.0">
@@ -17,6 +17,12 @@
 Aplicación de escritorio que **elimina todas las canciones de tu lista "Me gusta"** (Tus canciones guardadas) en Spotify.
 
 > ⚠️ **Acción irreversible.** La app borra *todos* tus "Me gusta". Spotify no ofrece una forma de deshacerlo.
+
+## ¿Por qué?
+
+Spotify no tiene una opción para vaciar "Me gusta": hay que quitar las canciones una por una. Con cientos o miles de canciones guardadas, eso puede tomar horas. Esta app lo hace por ti en pocos minutos, por ejemplo si quieres empezar tu biblioteca desde cero.
+
+Además, con muchas canciones guardadas Spotify a veces se buguea y se vuelve inutilizable, así que vaciar la lista también puede ayudar.
 
 ## Qué hace
 
@@ -62,7 +68,12 @@ python main.py
 
 ## Compilación
 
-Genera una carpeta con `LikedSongsCleaner.exe` y los archivos que necesita, para usar la app sin tener Python instalado. Para compartirla, comprime esa carpeta en un `.zip`.
+Crea un `.exe` para usar la app sin tener Python instalado. **Antes de compilar, elige una de estas dos formas:**
+
+| Forma | Resultado | Ventajas | Desventajas |
+|---|---|---|---|
+| **Carpeta** (recomendada) | Una carpeta con `LikedSongsCleaner.exe` y los archivos que necesita. Para compartirla, comprímela en un `.zip` | Abre más rápido y los antivirus la marcan menos | Son varios archivos |
+| **Un solo `.exe`** (onefile) | Un único archivo `LikedSongsCleaner.exe` | Más fácil de compartir | Tarda más en abrir (cada vez se descomprime en una carpeta temporal) y los antivirus lo marcan más |
 
 ### Opción recomendada: Nuitka
 
@@ -70,14 +81,24 @@ Nuitka traduce el código a C y lo compila a un ejecutable nativo. Suele generar
 
 ```bash
 pip install nuitka
+```
+
+**Carpeta** (el resultado queda en `build/main.dist/`):
+
+```bash
 python -m nuitka --standalone --assume-yes-for-downloads --enable-plugin=tk-inter --windows-console-mode=disable --include-data-dir=assets=assets --windows-icon-from-ico=assets/icon.ico --output-filename=LikedSongsCleaner.exe --output-dir=build --product-name="Liked Songs Cleaner" --product-version=1.0.0 --file-version=1.0.0 --company-name=bassdevv --file-description="Liked Songs Cleaner" --copyright="MIT License - bassdevv" main.py
 ```
 
-El resultado queda en `build/main.dist/`.
+**Un solo `.exe`** (el resultado es `build/LikedSongsCleaner.exe`):
+
+```bash
+python -m nuitka --onefile --assume-yes-for-downloads --enable-plugin=tk-inter --windows-console-mode=disable --include-data-dir=assets=assets --windows-icon-from-ico=assets/icon.ico --output-filename=LikedSongsCleaner.exe --output-dir=build --product-name="Liked Songs Cleaner" --product-version=1.0.0 --file-version=1.0.0 --company-name=bassdevv --file-description="Liked Songs Cleaner" --copyright="MIT License - bassdevv" main.py
+```
 
 | Opción | Para qué |
 |---|---|
-| `--standalone` | Incluye Python y las librerías: no hace falta tenerlos instalados |
+| `--standalone` | Genera la carpeta. Incluye Python y las librerías: no hace falta tenerlos instalados |
+| `--onefile` | Igual que `--standalone`, pero empaqueta todo en un solo `.exe` |
 | `--assume-yes-for-downloads` | Descarga sin preguntar el compilador de C que necesita (solo la primera vez) |
 | `--enable-plugin=tk-inter` | Incluye Tkinter, que usa la interfaz |
 | `--windows-console-mode=disable` | No abre una consola junto a la ventana |
@@ -91,12 +112,21 @@ Más rápido de compilar, pero con más falsos positivos en los antivirus.
 
 ```bash
 pip install pyinstaller
+```
+
+**Carpeta** (el resultado queda en `dist/LikedSongsCleaner/`):
+
+```bash
 python -m PyInstaller --onedir --noupx --windowed --name LikedSongsCleaner --icon assets/icon.ico --add-data "assets;assets" main.py
 ```
 
-El resultado queda en `dist/LikedSongsCleaner/`.
+**Un solo `.exe`** (el resultado es `dist/LikedSongsCleaner.exe`):
 
-- `--onedir` genera una carpeta en vez de un solo `.exe`: abre más rápido y los antivirus la marcan menos que `--onefile`.
+```bash
+python -m PyInstaller --onefile --noupx --windowed --name LikedSongsCleaner --icon assets/icon.ico --add-data "assets;assets" main.py
+```
+
+- `--onedir` genera la carpeta; `--onefile`, un solo `.exe`.
 - `--noupx` evita comprimir el `.exe` con UPX, algo que los antivirus ven con sospecha.
 
 ### Antivirus y aviso de Windows
