@@ -1,0 +1,23 @@
+# Credenciales y tokens: nunca subirlos
+.env
+.env.*
+.spotify_cache
+.cache*
+token_cache
+config.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# Nuitka
+*.build/
+*.dist/
+*.onefile-build/
