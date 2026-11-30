@@ -70,12 +70,7 @@ Nuitka traduce el código a C y lo compila a un ejecutable nativo. Suele generar
 
 ```bash
 pip install nuitka
-python -m nuitka --standalone --enable-plugin=tk-inter --windows-console-mode=disable ^
-  --include-data-dir=assets=assets --windows-icon-from-ico=assets/icon.ico ^
-  --output-filename=LikedSongsCleaner.exe --output-dir=build ^
-  --product-name="Liked Songs Cleaner" --product-version=1.0.0 --file-version=1.0.0 ^
-  --company-name=bassdevv --file-description="Liked Songs Cleaner" --copyright="MIT License - bassdevv" ^
-  main.py
+python -m nuitka --standalone --assume-yes-for-downloads --enable-plugin=tk-inter --windows-console-mode=disable --include-data-dir=assets=assets --windows-icon-from-ico=assets/icon.ico --output-filename=LikedSongsCleaner.exe --output-dir=build --product-name="Liked Songs Cleaner" --product-version=1.0.0 --file-version=1.0.0 --company-name=bassdevv --file-description="Liked Songs Cleaner" --copyright="MIT License - bassdevv" main.py
 ```
 
 El resultado queda en `build/main.dist/`.
@@ -83,6 +78,7 @@ El resultado queda en `build/main.dist/`.
 | Opción | Para qué |
 |---|---|
 | `--standalone` | Incluye Python y las librerías: no hace falta tenerlos instalados |
+| `--assume-yes-for-downloads` | Descarga sin preguntar el compilador de C que necesita (solo la primera vez) |
 | `--enable-plugin=tk-inter` | Incluye Tkinter, que usa la interfaz |
 | `--windows-console-mode=disable` | No abre una consola junto a la ventana |
 | `--include-data-dir=assets=assets` | Incluye el ícono y la página de autorización |
@@ -95,16 +91,13 @@ Más rápido de compilar, pero con más falsos positivos en los antivirus.
 
 ```bash
 pip install pyinstaller
-pyinstaller --onedir --noupx --windowed --name LikedSongsCleaner ^
-  --icon assets/icon.ico --add-data "assets;assets" main.py
+python -m PyInstaller --onedir --noupx --windowed --name LikedSongsCleaner --icon assets/icon.ico --add-data "assets;assets" main.py
 ```
 
 El resultado queda en `dist/LikedSongsCleaner/`.
 
 - `--onedir` genera una carpeta en vez de un solo `.exe`: abre más rápido y los antivirus la marcan menos que `--onefile`.
 - `--noupx` evita comprimir el `.exe` con UPX, algo que los antivirus ven con sospecha.
-
-> Los comandos usan `^` para continuar la línea, como en la consola de Windows (cmd). En PowerShell usa `` ` `` y en Git Bash `\`, o escribe todo en una sola línea.
 
 ### Antivirus y aviso de Windows
 
